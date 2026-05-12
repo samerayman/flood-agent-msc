@@ -1,0 +1,35 @@
+
+% --- Figure 4.3: Spatial Attention Gate (Oktay 2018) ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  block/.style={rectangle, draw=black, fill=green!8, minimum width=18mm, minimum height=8mm},
+  op/.style   ={circle,    draw=black, fill=red!10, minimum width=8mm},
+  arr/.style  ={->, >=Latex, line width=0.6pt}
+]
+\node                          (xin)  {$x^\ell$ (encoder)};
+\node[below=14mm of xin]       (gin)  {$g^\ell$ (decoder)};
+\node[block, right=6mm of xin] (Wx)   {$W_x$ (1$\times$1)};
+\node[block, right=6mm of gin] (Wg)   {$W_g$ (1$\times$1)};
+\node[op,    right=8mm of Wx]  (sum)  {$+$};
+\coordinate (sumin2) at (Wg.east -| sum);
+\node[block, right=4mm of sum] (relu) {ReLU};
+\node[block, right=4mm of relu](psi)  {$\psi$ (1$\times$1)};
+\node[block, right=4mm of psi] (sig)  {Sigmoid};
+\node[op,    right=6mm of sig] (mul)  {$\odot$};
+\node[right=4mm of mul]        (out)  {$\tilde x^\ell$};
+\draw[arr] (xin)  -- (Wx);
+\draw[arr] (gin)  -- (Wg);
+\draw[arr] (Wx)   -- (sum);
+\draw[arr] (Wg)   -| (sumin2) -- (sum);
+\draw[arr] (sum)  -- (relu);
+\draw[arr] (relu) -- (psi);
+\draw[arr] (psi)  -- node[above]{logit} (sig);
+\draw[arr] (sig)  -- node[above]{$\alpha$} (mul);
+\draw[arr] (mul)  -- (out);
+\draw[arr] (xin.east) |- ++(2mm,-3mm) |- (mul.south);
+\end{tikzpicture}
+\caption{Spatial Attention Gate (Equation~\ref{eq:spatial_gate}). The encoder skip features $x^\ell$ and the decoder features $g^\ell$ are projected to a shared dimension, summed, passed through a ReLU and a $1{\times}1$ projection $\psi$, and a sigmoid produces the per-pixel attention coefficient $\alpha$. The bias of $\psi$ is initialised to $+2.0$ so that the gate begins training near pass-through.}
+\label{fig:arch_gate}
+\end{figure}

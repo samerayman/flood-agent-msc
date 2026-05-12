@@ -1,0 +1,54 @@
+
+% --- Figure 4.1: AttUNetGN architecture (paste in methodology.tex) ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  enc/.style ={rectangle, draw=blue!60!black, fill=blue!10,    minimum width=24mm, minimum height=10mm},
+  dec/.style ={rectangle, draw=green!60!black, fill=green!10,  minimum width=24mm, minimum height=10mm},
+  bn/.style  ={rectangle, draw=violet, fill=violet!10,         minimum width=24mm, minimum height=10mm},
+  spec/.style={rectangle, draw=red!60!black, fill=red!10,      minimum width=24mm, minimum height=8mm,  rounded corners=2pt},
+  gate/.style={diamond, aspect=2, draw=orange!70!black, fill=orange!15, minimum width=14mm, minimum height=8mm},
+  arr/.style ={->, >=Latex, line width=0.6pt}
+]
+% Input + spectral attention
+\node[spec] (spec)  {Spectral Attention};
+\node[left=4mm of spec]  (in)   {Input $X$ (15 ch)};
+% Encoder
+\node[enc, below=4mm of spec.south]  (e1)  {Encoder 1 (64)};
+\node[enc, below=4mm of e1]          (e2)  {Encoder 2 (128)};
+\node[enc, below=4mm of e2]          (e3)  {Encoder 3 (256)};
+\node[enc, below=4mm of e3]          (e4)  {Encoder 4 (512)};
+\node[bn,  below=4mm of e4]          (bn)  {Bottleneck (1024)};
+% Decoder
+\node[dec, right=42mm of e4] (d4)  {Decoder 4 (512)};
+\node[dec, above=4mm of d4]  (d3)  {Decoder 3 (256)};
+\node[dec, above=4mm of d3]  (d2)  {Decoder 2 (128)};
+\node[dec, above=4mm of d2]  (d1)  {Decoder 1 (64)};
+\node[right=4mm of d1]       (out) {Output $\hat{Y}$};
+% Attention gates on skips
+\node[gate] (g4) at ($(e4)!0.5!(d4)$) {AG};
+\node[gate] (g3) at ($(e3)!0.5!(d3)$) {AG};
+\node[gate] (g2) at ($(e2)!0.5!(d2)$) {AG};
+\node[gate] (g1) at ($(e1)!0.5!(d1)$) {AG};
+% Edges
+\draw[arr] (in)  -- (spec);
+\draw[arr] (spec) -- (e1);
+\draw[arr] (e1)  -- (e2);  \draw[arr] (e2) -- (e3); \draw[arr] (e3) -- (e4); \draw[arr] (e4) -- (bn);
+\draw[arr] (bn)  -| ([yshift=-3mm]d4.south);
+\draw[arr] ([yshift=-3mm]d4.south) -- (d4);
+\draw[arr] (d4)  -- (d3); \draw[arr] (d3) -- (d2); \draw[arr] (d2) -- (d1);
+\draw[arr] (d1)  -- (out);
+\draw[arr] (e4)  -- (g4);  \draw[arr] (g4) -- (d4);
+\draw[arr] (e3)  -- (g3);  \draw[arr] (g3) -- (d3);
+\draw[arr] (e2)  -- (g2);  \draw[arr] (g2) -- (d2);
+\draw[arr] (e1)  -- (g1);  \draw[arr] (g1) -- (d1);
+% Decoder gating signal: dotted lines from decoder up to gate
+\draw[arr, dashed, gray] (d4.west) to[out=180, in=0]   (g4.east);
+\draw[arr, dashed, gray] (d3.west) to[out=180, in=0]   (g3.east);
+\draw[arr, dashed, gray] (d2.west) to[out=180, in=0]   (g2.east);
+\draw[arr, dashed, gray] (d1.west) to[out=180, in=0]   (g1.east);
+\end{tikzpicture}
+\caption{Architecture of \texttt{AttUNetGN}. Solid arrows show feature flow; AG nodes are spatial attention gates on each skip connection (Section~\ref{sec:method_architecture}). Dashed grey arrows show the decoder gating signal feeding each gate. The Spectral Attention block (red, top) operates on the 15-channel input.}
+\label{fig:arch_attunetgn}
+\end{figure}

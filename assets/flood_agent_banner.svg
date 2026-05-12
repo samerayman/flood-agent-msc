@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500">
+  <defs>
+    <!-- Deep ocean gradient background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="40%" stop-color="#0E2A47"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+
+    <!-- Cyan glow gradient for water/flood theme -->
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Title gradient -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#00D4FF"/>
+    </linearGradient>
+
+    <!-- Flood overlay color -->
+    <linearGradient id="floodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F7931E" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- Satellite tile pattern -->
+    <pattern id="satGrid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="none"/>
+      <path d="M 40 0 L 0 0 0 40" stroke="#00D4FF" stroke-width="0.5" fill="none" opacity="0.15"/>
+    </pattern>
+
+    <!-- Glow filter for icons -->
+    <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Noise texture -->
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 0
+                              0 0 0 0 0
+                              0 0 0 0 0
+                              0 0 0 0.04 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="500" fill="url(#bgGrad)"/>
+  <rect width="1600" height="500" fill="url(#satGrid)"/>
+
+  <!-- Topographic / contour lines (water suggesting waves) -->
+  <g stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.12">
+    <path d="M 0 380 Q 200 360 400 380 T 800 380 T 1200 380 T 1600 380"/>
+    <path d="M 0 410 Q 200 390 400 410 T 800 410 T 1200 410 T 1600 410"/>
+    <path d="M 0 440 Q 200 420 400 440 T 800 440 T 1200 440 T 1600 440"/>
+    <path d="M 0 470 Q 200 450 400 470 T 800 470 T 1200 470 T 1600 470"/>
+  </g>
+
+  <!-- Right side: Satellite tile mockup with flood mask overlay -->
+  <g transform="translate(1100, 80)">
+    <!-- Tile frame -->
+    <rect x="0" y="0" width="380" height="340" rx="8" fill="#1a2b42" stroke="#00D4FF" stroke-width="2" opacity="0.95"/>
+
+    <!-- Simulated terrain (greens and browns) -->
+    <g clip-path="inset(0 round 8px)">
+      <rect x="0" y="0" width="380" height="340" fill="#2D4A3E"/>
+      <path d="M 0 100 Q 80 80 160 110 T 320 100 L 380 90 L 380 0 L 0 0 Z" fill="#3D5A4E" opacity="0.7"/>
+      <path d="M 0 200 Q 100 180 200 210 T 380 200 L 380 100 L 0 100 Z" fill="#4A6B58" opacity="0.6"/>
+      <ellipse cx="80" cy="60" rx="40" ry="20" fill="#5A7B68" opacity="0.5"/>
+      <ellipse cx="280" cy="40" rx="50" ry="25" fill="#5A7B68" opacity="0.5"/>
+      <ellipse cx="200" cy="160" rx="60" ry="30" fill="#3D5A4E" opacity="0.6"/>
+      <path d="M 0 220 Q 80 240 160 220 T 320 230 L 380 220 L 380 340 L 0 340 Z" fill="#5C4A3B" opacity="0.4"/>
+
+      <!-- Flood mask overlay (orange/coral) -->
+      <path d="M 40 180 Q 100 160 180 200 Q 260 240 320 220 Q 360 210 380 230 L 380 340 L 0 340 L 0 240 Q 20 200 40 180 Z" fill="url(#floodGrad)"/>
+      <path d="M 80 140 Q 140 130 200 160 Q 240 180 280 170 Q 300 165 320 175 Q 280 200 200 195 Q 120 190 80 170 Z" fill="url(#floodGrad)" opacity="0.7"/>
+
+      <!-- Tile coordinate corners -->
+      <text x="10" y="20" font-family="Courier, monospace" font-size="9" fill="#7DD3FC" opacity="0.7">N 12.847°</text>
+      <text x="320" y="20" font-family="Courier, monospace" font-size="9" fill="#7DD3FC" opacity="0.7">E 89.421°</text>
+      <text x="10" y="335" font-family="Courier, monospace" font-size="9" fill="#7DD3FC" opacity="0.7">512×512</text>
+      <text x="298" y="335" font-family="Courier, monospace" font-size="9" fill="#7DD3FC" opacity="0.7">13 bands</text>
+    </g>
+
+    <!-- Scanning line animation suggestion -->
+    <line x1="0" y1="170" x2="380" y2="170" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+    <circle cx="380" cy="170" r="3" fill="#00D4FF" filter="url(#strongGlow)"/>
+
+    <!-- Tile label badge -->
+    <g transform="translate(0, -28)">
+      <rect x="0" y="0" width="170" height="22" rx="11" fill="#00D4FF" opacity="0.15"/>
+      <rect x="0" y="0" width="170" height="22" rx="11" fill="none" stroke="#00D4FF" stroke-width="1" opacity="0.5"/>
+      <text x="12" y="15" font-family="Courier, monospace" font-size="11" fill="#00D4FF" letter-spacing="1.5">SENTINEL-2 · LIVE</text>
+    </g>
+  </g>
+
+  <!-- Left side: Title and description -->
+  <g transform="translate(80, 130)">
+
+    <!-- Top tag line -->
+    <g>
+      <line x1="0" y1="0" x2="40" y2="0" stroke="#00D4FF" stroke-width="2"/>
+      <text x="52" y="5" font-family="Courier, monospace" font-size="13" fill="#00D4FF" letter-spacing="3">MULTI-AGENT AI · DISASTER RESPONSE</text>
+    </g>
+
+    <!-- Main title -->
+    <text x="0" y="80" font-family="Georgia, serif" font-size="92" font-weight="700" fill="url(#titleGrad)" letter-spacing="-2">
+      Flood Agent
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="135" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#CADCFC" opacity="0.85" letter-spacing="0.3">
+      From satellite tile to disaster briefing in 90 seconds.
+    </text>
+
+    <!-- Stats row -->
+    <g transform="translate(0, 175)">
+      <!-- Stat 1 -->
+      <g>
+        <text x="0" y="40" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#FFFFFF">0.82</text>
+        <text x="0" y="62" font-family="Courier, monospace" font-size="11" fill="#7DD3FC" letter-spacing="2">DICE · 5-FOLD CV</text>
+      </g>
+
+      <!-- Divider -->
+      <line x1="155" y1="15" x2="155" y2="60" stroke="#00D4FF" stroke-width="1" opacity="0.3"/>
+
+      <!-- Stat 2 -->
+      <g transform="translate(180, 0)">
+        <text x="0" y="40" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#FFFFFF">5</text>
+        <text x="0" y="62" font-family="Courier, monospace" font-size="11" fill="#7DD3FC" letter-spacing="2">SPECIALIST AGENTS</text>
+      </g>
+
+      <!-- Divider -->
+      <line x1="370" y1="15" x2="370" y2="60" stroke="#00D4FF" stroke-width="1" opacity="0.3"/>
+
+      <!-- Stat 3 -->
+      <g transform="translate(395, 0)">
+        <text x="0" y="40" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#FFFFFF">100<tspan font-size="32" fill="#7DD3FC">%</tspan></text>
+        <text x="0" y="62" font-family="Courier, monospace" font-size="11" fill="#7DD3FC" letter-spacing="2">LOCAL · OFFLINE</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom-left: pipeline indicator -->
+  <g transform="translate(80, 425)">
+    <!-- Agent pipeline dots -->
+    <g font-family="Courier, monospace" font-size="10" fill="#7DD3FC" letter-spacing="1.5">
+      <circle cx="0" cy="0" r="4" fill="#00D4FF" filter="url(#cyanGlow)"/>
+      <text x="12" y="4">IMAGERY</text>
+      <line x1="75" y1="0" x2="105" y2="0" stroke="#00D4FF" stroke-width="1" opacity="0.4" stroke-dasharray="2,2"/>
+
+      <circle cx="115" cy="0" r="4" fill="#00D4FF" filter="url(#cyanGlow)"/>
+      <text x="127" y="4">GEOGRAPHY</text>
+      <line x1="208" y1="0" x2="238" y2="0" stroke="#00D4FF" stroke-width="1" opacity="0.4" stroke-dasharray="2,2"/>
+
+      <circle cx="248" cy="0" r="4" fill="#00D4FF" filter="url(#cyanGlow)"/>
+      <text x="260" y="4">HISTORICAL</text>
+      <line x1="345" y1="0" x2="375" y2="0" stroke="#00D4FF" stroke-width="1" opacity="0.4" stroke-dasharray="2,2"/>
+
+      <circle cx="385" cy="0" r="4" fill="#00D4FF" filter="url(#cyanGlow)"/>
+      <text x="397" y="4">METRICS</text>
+      <line x1="465" y1="0" x2="495" y2="0" stroke="#00D4FF" stroke-width="1" opacity="0.4" stroke-dasharray="2,2"/>
+
+      <circle cx="505" cy="0" r="4" fill="#FF6B35" filter="url(#strongGlow)"/>
+      <text x="517" y="4" fill="#FF9560">NARRATIVE</text>
+    </g>
+  </g>
+
+  <!-- Right edge accent line -->
+  <line x1="1599" y1="0" x2="1599" y2="500" stroke="#00D4FF" stroke-width="2" opacity="0.5"/>
+
+  <!-- Top-right corner mark -->
+  <g transform="translate(1500, 30)">
+    <text x="0" y="0" font-family="Courier, monospace" font-size="9" fill="#7DD3FC" letter-spacing="1.5" opacity="0.6">v1.0 · GIU BERLIN</text>
+  </g>
+
+  <!-- Subtle noise overlay -->
+  <rect width="1600" height="500" fill="white" filter="url(#noise)" opacity="0.4"/>
+</svg>

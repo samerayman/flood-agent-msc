@@ -1,0 +1,28 @@
+
+% --- Figure 4.2: Spectral Attention Module schematic ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  block/.style={rectangle, draw=black, fill=blue!8, minimum width=20mm, minimum height=8mm},
+  op/.style   ={circle,    draw=black, fill=red!10, minimum width=8mm},
+  arr/.style  ={->, >=Latex, line width=0.6pt}
+]
+\node                     (in)  {$X \in \mathbb{R}^{H \times W \times 13}$};
+\node[block, right=6mm of in]  (gap) {Global Avg Pool};
+\node[block, right=6mm of gap] (mlp) {2-layer MLP};
+\node[block, right=6mm of mlp] (sig) {Sigmoid};
+\node[op,    right=10mm of sig] (mul) {$\odot$};
+\node[right=6mm of mul]   (out) {$\tilde X = X \odot (1 + w)$};
+\node[below=10mm of mul]  (one) {$+1$ (residual)};
+\draw[arr] (in)  -- (gap);
+\draw[arr] (gap) -- (mlp);
+\draw[arr] (mlp) -- node[above]{$z$} (sig);
+\draw[arr] (sig) -- node[above]{$w \in (0,1)^{13}$} (mul);
+\draw[arr] (mul) -- (out);
+\draw[arr] (in.south) |- ++(0,-15mm) -| (mul.south);
+\draw[arr] (one) -- (mul);
+\end{tikzpicture}
+\caption{The Spectral Attention Module (Equation~\ref{eq:spectral_attention}). The residual form $X \odot (1+w)$ ensures that the module begins training as the identity ($w \approx 0$) and that no band can be silenced.}
+\label{fig:arch_spectral}
+\end{figure}
